@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>과학 개념 퀴즈</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="처음으로"><span class="brand-mark">✦</span> science<span class="brand-dot">.</span></a>
+        <div class="topbar-note"><span class="status-dot"></span> 개념을 제대로 이해하는 중</div>
+      </header>
+
+      <section id="home-view" class="view home-view">
+        <div class="hero-copy">
+          <p class="eyebrow">SCIENCE REVIEW · 2026</p>
+          <h1>풀고, 이해하고,<br /><em>기억해요.</em></h1>
+          <p class="intro">문제를 풀고 나면 바로 다음 페이지에서<br />꼭 알아야 할 핵심 개념을 확인할 수 있어요.</p>
+        </div>
+        <div class="mode-grid">
+          <button class="mode-card primary-card" data-mode="exam">
+            <span class="card-icon">↗</span>
+            <span class="card-label">시험 대비</span>
+            <strong>실전 퀴즈</strong>
+            <span class="card-description">시험처럼 풀고, 틀린 문제까지<br />꼼꼼하게 확인해요.</span>
+            <span class="card-arrow">→</span>
+          </button>
+          <button class="mode-card" data-mode="concept">
+            <span class="card-icon warm">✦</span>
+            <span class="card-label">개념 익히기</span>
+            <strong>개념 체크</strong>
+            <span class="card-description">중요한 개념을 문제로 바꾸어<br />가볍게 반복해요.</span>
+            <span class="card-arrow">→</span>
+          </button>
+        </div>
+        <div class="coverage"><span>학습 범위</span><b>열 · 힘의 작용 · 기체 · 태양계</b><span class="coverage-count">총 <span id="home-total">문제를 불러오는 중</span></span></div>
+      </section>
+
+      <section id="quiz-view" class="view quiz-view hidden">
+        <div class="quiz-head">
+          <button class="back-button" id="quit-quiz">← 처음으로</button>
+          <div class="quiz-mode-name" id="quiz-mode-name">시험 대비</div>
+          <div class="score-pill">정답 <b id="score">0</b></div>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar"><span id="progress-bar"></span></div><div class="progress-text"><span id="question-number">01</span> / <span id="question-total">문제</span></div></div>
+        <div class="question-card">
+          <div class="question-meta"><span id="category-label">Ⅲ. 열</span><span class="question-type">객관식</span></div>
+          <h2 id="question-text"></h2>
+          <div id="choices" class="choices"></div>
+          <button id="submit-answer" class="submit-button" disabled>정답 확인하기 <span>→</span></button>
+          <div class="question-nav-buttons"><button id="prev-question" class="secondary-button">← 이전 문제</button><button id="skip-next" class="secondary-button">다음 문제 →</button></div>
+          <p id="answer-feedback" class="answer-feedback"></p>
+        </div>
+        <div id="question-navigator" class="question-navigator"></div>
+      </section>
+
+      <section id="explain-view" class="view explain-view hidden">
+        <div class="quiz-head"><button class="back-button" id="quit-explain">← 퀴즈 나가기</button><div class="quiz-mode-name">개념 카드</div><div class="score-pill">정답 <b id="score-explain">0</b></div></div>
+        <div class="explain-hero"><span class="check-badge" id="result-icon">✓</span><p class="eyebrow" id="result-label">정답이에요</p><h1 id="result-title">잘했어요!</h1><p id="result-subtitle">이 개념을 한 번 더 머릿속에 넣어볼까요?</p></div>
+        <article class="concept-card"><div class="concept-card-head"><span>꼭 알아두기</span><span id="explain-category"></span></div><h2 id="explain-title"></h2><p id="explain-body"></p><div class="memory-tip"><span>TIP</span><p id="explain-tip"></p></div></article>
+        <div class="explain-navigation"><button id="explain-prev" class="secondary-button">← 이전 문제</button><button id="next-question" class="submit-button next-button">다음 문제 <span>→</span></button></div>
+      </section>
+
+      <section id="result-view" class="view result-view hidden">
+        <p class="eyebrow">QUIZ COMPLETE</p><h1>오늘의 퀴즈를<br /><em>완료했어요.</em></h1>
+        <div class="result-score"><span id="final-score">0</span><small> / <span id="final-total">문제</span> 정답</small></div>
+        <p class="result-message" id="result-message"></p>
+        <div class="result-actions"><button class="submit-button" id="retry-button">다시 풀기 <span>↻</span></button><button class="secondary-button" id="home-button">처음으로</button></div>
+        <section class="wrong-review"><div class="wrong-review-head"><h2>틀린 문제 모아보기</h2><span><b id="wrong-count">0</b>문제</span></div><div id="wrong-list" class="wrong-list"></div><button id="wrong-review-button" class="submit-button wrong-review-button">틀린 문제만 다시 풀기 <span>→</span></button></section>
+        <div class="result-summary"><span>학습한 개념</span><b>비열 · 열팽창 · 힘 · 기체 · 태양계</b></div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
