@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ko" data-wide>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>과학·영어·사회 시험 퀴즈</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="english.css" />
+    <link rel="stylesheet" href="textbook.css" />
+    <style>
+      .subject-panel.hidden { display: none !important; }
+      .subject-tab { border: 0; background: none; cursor: pointer; }
+      .back-link-btn { background: none; border: 0; padding: 0; color: var(--blue); font-size: 13px; margin-top: 24px; cursor: pointer; display: inline-block; }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <button class="brand" id="global-home-btn" type="button" style="background:none;padding:0;text-align:left"><span class="brand-mark">✦</span> exam<span class="brand-dot">.</span></button>
+        <nav class="subject-switch" aria-label="과목 전환">
+          <button type="button" class="subject-tab active" data-subject="science">과학</button>
+          <button type="button" class="subject-tab" data-subject="english">영어</button>
+          <button type="button" class="subject-tab" data-subject="social">사회</button>
+        </nav>
+      </header>
+
+      <!-- 과학 퀴즈 영역 -->
+      <div id="science-panel" class="subject-panel">
+        <section id="home-view" class="view home-view">
+          <div class="hero-copy">
+            <p class="eyebrow">SCIENCE REVIEW · 2026</p>
+            <h1>풀고, 이해하고,<br /><em>기억해요.</em></h1>
+            <p class="intro">문제를 풀고 나면 바로 다음 페이지에서<br />꼭 알아야 할 핵심 개념을 확인할 수 있어요.</p>
+          </div>
+          <div class="mode-grid">
+            <button class="mode-card primary-card" data-mode="exam">
+              <span class="card-icon">↗</span>
+              <span class="card-label">시험 대비</span>
+              <strong>실전 퀴즈</strong>
+              <span class="card-description">시험처럼 풀고, 틀린 문제까지<br />꼼꼼하게 확인해요.</span>
+              <span class="card-arrow">→</span>
+            </button>
+            <button class="mode-card" data-mode="concept">
+              <span class="card-icon warm">✦</span>
+              <span class="card-label">개념 익히기</span>
+              <strong>개념 체크</strong>
+              <span class="card-description">중요한 개념을 문제로 바꾸어<br />가볍게 반복해요.</span>
+              <span class="card-arrow">→</span>
+            </button>
+          </div>
+          <div class="coverage"><span>학습 범위</span><b>열 · 힘의 작용 · 기체 · 태양계</b><span class="coverage-count">총 <span id="home-total">문제를 불러오는 중</span></span></div>
+        </section>
+
+        <section id="quiz-view" class="view quiz-view hidden">
+          <div class="quiz-head">
+            <button class="back-button" id="quit-quiz">← 처음으로</button>
+            <div class="quiz-mode-name" id="quiz-mode-name">시험 대비</div>
+            <div class="score-pill">정답 <b id="score">0</b></div>
+          </div>
+          <div class="progress-wrap"><div class="progress-bar"><span id="progress-bar"></span></div><div class="progress-text"><span id="question-number">01</span> / <span id="question-total">문제</span></div></div>
+          <div class="question-card">
+            <div class="question-meta"><span id="category-label">Ⅲ. 열</span><span class="question-type">객관식</span></div>
+            <h2 id="question-text"></h2>
+            <div id="choices" class="choices"></div>
+            <button id="submit-answer" class="submit-button" disabled>정답 확인하기 <span>→</span></button>
+            <div class="question-nav-buttons"><button id="prev-question" class="secondary-button">← 이전 문제</button><button id="skip-next" class="secondary-button">다음 문제 →</button></div>
+            <p id="answer-feedback" class="answer-feedback"></p>
+          </div>
+          <div id="question-navigator" class="question-navigator"></div>
+        </section>
+
+        <section id="explain-view" class="view explain-view hidden">
+          <div class="quiz-head"><button class="back-button" id="quit-explain">← 퀴즈 나가기</button><div class="quiz-mode-name">개념 카드</div><div class="score-pill">정답 <b id="score-explain">0</b></div></div>
+          <div class="explain-hero"><span class="check-badge" id="result-icon">✓</span><p class="eyebrow" id="result-label">정답이에요</p><h1 id="result-title">잘했어요!</h1><p id="result-subtitle">이 개념을 한 번 더 머릿속에 넣어볼까요?</p></div>
+          <article class="concept-card"><div class="concept-card-head"><span>꼭 알아두기</span><span id="explain-category"></span></div><h2 id="explain-title"></h2><p id="explain-body"></p><div class="memory-tip"><span>TIP</span><p id="explain-tip"></p></div></article>
+          <div class="explain-navigation"><button id="explain-prev" class="secondary-button">← 이전 문제</button><button id="next-question" class="submit-button next-button">다음 문제 <span>→</span></button></div>
+        </section>
+
+        <section id="result-view" class="view result-view hidden">
+          <p class="eyebrow">QUIZ COMPLETE</p><h1>오늘의 퀴즈를<br /><em>완료했어요.</em></h1>
+          <div class="result-score"><span id="final-score">0</span><small> / <span id="final-total">문제</span> 정답</small></div>
+          <p class="result-message" id="result-message"></p>
+          <div class="result-actions"><button class="submit-button" id="retry-button">다시 풀기 <span>↻</span></button><button class="secondary-button" id="home-button">처음으로</button></div>
+          <section class="wrong-review"><div class="wrong-review-head"><h2>틀린 문제 모아보기</h2><span><b id="wrong-count">0</b>문제</span></div><div id="wrong-list" class="wrong-list"></div><button id="wrong-review-button" class="submit-button wrong-review-button">틀린 문제만 다시 풀기 <span>→</span></button></section>
+          <div class="result-summary"><span>학습한 개념</span><b>비열 · 열팽창 · 힘 · 기체 · 태양계</b></div>
+        </section>
+      </div>
+
+      <!-- 영어 퀴즈 영역 -->
+      <div id="english-panel" class="subject-panel hidden">
+        <section id="eng-home-view" class="view home-view">
+          <div class="hero-copy">
+            <p class="eyebrow">ENGLISH EXAM REVIEW</p>
+            <h1>문법을 풀고,<br /><em>문장으로 익혀요.</em></h1>
+            <p class="intro">개념을 확인하고, 교과서 상황에 적용해 보세요.<br />문제마다 해설을 확인한 뒤 다음 문제로 넘어갑니다.</p>
+          </div>
+          <div class="mode-grid">
+            <button class="mode-card primary-card" data-mode="concept">
+              <span class="card-icon">✦</span>
+              <span class="card-label">CONCEPT 100</span>
+              <strong>개념 퀴즈</strong>
+              <span class="card-description">조동사부터 접속사·전치사까지<br />시험 범위 핵심 개념을 확인해요.</span>
+              <span class="card-arrow">→</span>
+            </button>
+            <button class="mode-card" data-mode="textbook">
+              <span class="card-icon warm">↗</span>
+              <span class="card-label">TEXTBOOK PRACTICE</span>
+              <strong>교과서 응용</strong>
+              <span class="card-description">교과서 지문형 상황에 문법을<br />적용하는 문제를 풀어요.</span>
+              <span class="card-arrow">→</span>
+            </button>
+          </div>
+          <div class="coverage"><span>시험 범위</span><b>조동사 · 비교 · 문장 형식 · 의문사 · 준동사 · 접속사 · 전치사</b><span class="coverage-count">총 200문제</span></div>
+        </section>
+
+        <section id="eng-quiz-view" class="view quiz-view hidden">
+          <div class="quiz-head"><button class="back-button" id="eng-quit-quiz">← 처음으로</button><div class="quiz-mode-name" id="eng-quiz-mode-name">개념 퀴즈</div><div class="score-pill">정답 <b id="eng-score">0</b></div></div>
+          <div class="progress-wrap"><div class="progress-bar"><span id="eng-progress-bar"></span></div><div class="progress-text"><span id="eng-question-number">01</span> / <span id="eng-question-total">100</span></div></div>
+          <div class="question-card"><div class="question-meta"><span id="eng-category-label"></span><span>객관식</span></div><h2 id="eng-question-text"></h2><div id="eng-choices" class="choices"></div><button id="eng-submit-answer" class="submit-button" disabled>정답 확인하기 <span>→</span></button><div class="question-nav-buttons"><button id="eng-prev-question" class="secondary-button">← 이전 문제</button><button id="eng-skip-next" class="secondary-button">다음 문제 →</button></div></div>
+          <div id="eng-question-navigator" class="question-navigator"></div>
+        </section>
+
+        <section id="eng-explain-view" class="view explain-view hidden">
+          <div class="quiz-head"><button class="back-button" id="eng-quit-explain">← 퀴즈 나가기</button><div class="quiz-mode-name">개념 카드</div><div class="score-pill">정답 <b id="eng-score-explain">0</b></div></div>
+          <div class="explain-hero"><span class="check-badge" id="eng-result-icon">✓</span><p class="eyebrow" id="eng-result-label">정답이에요</p><h1 id="eng-result-title">잘했어요!</h1><p id="eng-result-subtitle">핵심 개념을 확인하고 넘어가요.</p></div>
+          <article class="concept-card"><div class="concept-card-head"><span>꼭 알아두기</span><span id="eng-explain-category"></span></div><h2 id="eng-explain-title"></h2><p id="eng-explain-body"></p><div class="memory-tip"><span>TIP</span><p id="eng-explain-tip"></p></div></article>
+          <div class="explain-navigation"><button id="eng-explain-prev" class="secondary-button">← 이전 문제</button><button id="eng-next-question" class="submit-button next-button">다음 문제 <span>→</span></button></div>
+        </section>
+
+        <section id="eng-result-view" class="view result-view hidden">
+          <p class="eyebrow">QUIZ COMPLETE</p><h1>오늘의 퀴즈를<br /><em>완료했어요.</em></h1>
+          <div class="result-score"><span id="eng-final-score">0</span><small> / <span id="eng-final-total">100</span> 정답</small></div>
+          <p class="result-message" id="eng-result-message"></p>
+          <div class="result-actions"><button class="submit-button" id="eng-retry-button">다시 풀기 <span>↻</span></button><button class="secondary-button" id="eng-home-button">처음으로</button></div>
+          <section class="wrong-review"><div class="wrong-review-head"><h2>틀린 문제 모아보기</h2><span><b id="eng-wrong-count">0</b>문제</span></div><div id="eng-wrong-list" class="wrong-list"></div><button id="eng-wrong-review-button" class="submit-button wrong-review-button">틀린 문제만 다시 풀기 <span>→</span></button></section>
+        </section>
+      </div>
+
+      <!-- 교과서 지문 학습 영역 -->
+      <div id="textbook-panel" class="subject-panel hidden">
+        <section class="view textbook-view">
+          <p class="eyebrow">TEXTBOOK READING LAB</p>
+          <h1>지문을 읽고,<br /><em>문장을 해부해요.</em></h1>
+          <p class="intro">교과서에 나온 문장을 한 문장씩 확인해 보세요.<br />문장 성분과 문법을 확인한 뒤 바로 퀴즈를 풀 수 있습니다.</p>
+          <div id="passage-tabs" class="passage-tabs"></div>
+          <div id="passage-content"></div>
+          <button type="button" class="back-link-btn" id="back-to-english">← 영어 퀴즈로 돌아가기</button>
+        </section>
+      </div>
+
+      <!-- 사회 퀴즈 영역 -->
+      <div id="social-panel" class="subject-panel hidden">
+        <section id="soc-home-view" class="view home-view">
+          <div class="hero-copy">
+            <p class="eyebrow">SOCIAL STUDIES · 2022 개정 비상교육</p>
+            <h1>개념을 풀고,<br /><em>완벽히 정리해요.</em></h1>
+            <p class="intro">7단원(1·2), 9단원(전체), 11단원(전체), 12단원(1·2)까지<br />시험범위 개념을 빠짐없이 103문제로 모았어요.</p>
+          </div>
+          <div class="mode-grid">
+            <button class="mode-card primary-card" data-soc-mode="all">
+              <span class="card-icon">✦</span>
+              <span class="card-label">전범위 완주</span>
+              <strong>전체 103문제</strong>
+              <span class="card-description">7·9·11·12단원 시험범위 전체를<br />한 번에 빠짐없이 점검해요.</span>
+              <span class="card-arrow">→</span>
+            </button>
+            <button class="mode-card" data-soc-mode="ch7">
+              <span class="card-icon warm">07</span>
+              <span class="card-label">22문제 · 7-3 제외</span>
+              <strong>7. 인간과 사회생활</strong>
+              <span class="card-description">사회화의 의미와 기능·사회화 과정·<br />자아 정체성·지위와 역할·역할 갈등</span>
+              <span class="card-arrow">→</span>
+            </button>
+            <button class="mode-card" data-soc-mode="ch9">
+              <span class="card-icon warm">09</span>
+              <span class="card-label">29문제 · 전체</span>
+              <strong>9. 민주주의와 시민</strong>
+              <span class="card-description">정치의 의미·민주주의 이념과 기본 원리·<br />시대별 발전·발전 과제와 시민의 역할</span>
+              <span class="card-arrow">→</span>
+            </button>
+            <button class="mode-card" data-soc-mode="ch11">
+              <span class="card-icon warm">11</span>
+              <span class="card-label">30문제 · 전체</span>
+              <strong>11. 일상생활과 법</strong>
+              <span class="card-description">법의 의미와 목적·헌법/민법/형법·사회법·<br />민사/형사 재판·공정한 재판 제도</span>
+              <span class="card-arrow">→</span>
+            </button>
+            <button class="mode-card" data-soc-mode="ch12">
+              <span class="card-icon warm">12</span>
+              <span class="card-label">22문제 · 12-3 제외</span>
+              <strong>12. 인권과 기본권</strong>
+              <span class="card-description">인권의 특성·기본권 5가지·<br />기본권 제한 요건과 구제 기관</span>
+              <span class="card-arrow">→</span>
+            </button>
+          </div>
+          <div class="coverage"><span>시험 범위</span><b>7(1·2) · 9(전체) · 11(전체) · 12(1·2)</b><span class="coverage-count">총 <span id="soc-home-total">103문제</span></span></div>
+        </section>
+
+        <section id="soc-quiz-view" class="view quiz-view hidden">
+          <div class="quiz-head"><button class="back-button" id="soc-quit-quiz">← 처음으로</button><div class="quiz-mode-name" id="soc-quiz-mode-name">전체 실전 퀴즈</div><div class="score-pill">정답 <b id="soc-score">0</b></div></div>
+          <div class="progress-wrap"><div class="progress-bar"><span id="soc-progress-bar"></span></div><div class="progress-text"><span id="soc-question-number">01</span> / <span id="soc-question-total">80</span></div></div>
+          <div class="question-card"><div class="question-meta"><span id="soc-category-label"></span><span>객관식</span></div><h2 id="soc-question-text"></h2><div id="soc-choices" class="choices"></div><button id="soc-submit-answer" class="submit-button" disabled>정답 확인하기 <span>→</span></button><div class="question-nav-buttons"><button id="soc-prev-question" class="secondary-button">← 이전 문제</button><button id="soc-skip-next" class="secondary-button">다음 문제 →</button></div></div>
+          <div id="soc-question-navigator" class="question-navigator"></div>
+        </section>
+
+        <section id="soc-explain-view" class="view explain-view hidden">
+          <div class="quiz-head"><button class="back-button" id="soc-quit-explain">← 퀴즈 나가기</button><div class="quiz-mode-name">개념 카드</div><div class="score-pill">정답 <b id="soc-score-explain">0</b></div></div>
+          <div class="explain-hero"><span class="check-badge" id="soc-result-icon">✓</span><p class="eyebrow" id="soc-result-label">정답이에요</p><h1 id="soc-result-title">정확해요!</h1><p id="soc-result-subtitle">핵심 개념을 머릿속에 다시 한 번 새겨보세요.</p></div>
+          <article class="concept-card"><div class="concept-card-head"><span>꼭 알아두기</span><span id="soc-explain-category"></span></div><h2 id="soc-explain-title"></h2><p id="soc-explain-body"></p><div class="memory-tip"><span>TIP</span><p id="soc-explain-tip"></p></div></article>
+          <div class="explain-navigation"><button id="soc-explain-prev" class="secondary-button">← 이전 문제</button><button id="soc-next-question" class="submit-button next-button">다음 문제 <span>→</span></button></div>
+        </section>
+
+        <section id="soc-result-view" class="view result-view hidden">
+          <p class="eyebrow">QUIZ COMPLETE</p><h1>사회 퀴즈를<br /><em>완료했어요.</em></h1>
+          <div class="result-score"><span id="soc-final-score">0</span><small> / <span id="soc-final-total">80</span> 정답</small></div>
+          <p class="result-message" id="soc-result-message"></p>
+          <div class="result-actions"><button class="submit-button" id="soc-retry-button">다시 풀기 <span>↻</span></button><button class="secondary-button" id="soc-home-button">처음으로</button></div>
+          <section class="wrong-review"><div class="wrong-review-head"><h2>틀린 문제 모아보기</h2><span><b id="soc-wrong-count">0</b>문제</span></div><div id="soc-wrong-list" class="wrong-list"></div><button id="soc-wrong-review-button" class="submit-button wrong-review-button">틀린 문제만 다시 풀기 <span>→</span></button></section>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      window.switchSubject = function(subject) {
+        document.querySelectorAll('.subject-panel').forEach(p => p.classList.add('hidden'));
+        const tabKey = subject === 'textbook' ? 'english' : subject;
+        document.querySelectorAll('.subject-tab').forEach(t => t.classList.toggle('active', t.dataset.subject === tabKey));
+        const target = document.getElementById(subject + '-panel');
+        if (target) target.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+      document.querySelectorAll('.subject-tab').forEach(btn => {
+        btn.addEventListener('click', () => window.switchSubject(btn.dataset.subject));
+      });
+      document.getElementById('global-home-btn').addEventListener('click', () => {
+        const activeTab = document.querySelector('.subject-tab.active')?.dataset.subject || 'science';
+        if (activeTab === 'science') {
+          document.querySelectorAll('#science-panel .view').forEach(v => v.classList.add('hidden'));
+          document.getElementById('home-view').classList.remove('hidden');
+        } else if (activeTab === 'english') {
+          window.switchSubject('english');
+          document.querySelectorAll('#english-panel .view').forEach(v => v.classList.add('hidden'));
+          document.getElementById('eng-home-view').classList.remove('hidden');
+        } else if (activeTab === 'social') {
+          document.querySelectorAll('#social-panel .view').forEach(v => v.classList.add('hidden'));
+          document.getElementById('soc-home-view').classList.remove('hidden');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      document.getElementById('back-to-english').addEventListener('click', () => window.switchSubject('english'));
+    </script>
+    <script src="app.js"></script>
+    <script src="english.js"></script>
+    <script src="textbook.js"></script>
+    <script src="social.js"></script>
+  </body>
+</html>
